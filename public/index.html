@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>StockFlow | Login</title>
+  <link rel="stylesheet" href="/css/style.css">
+  <script defer src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+  <script defer src="/js/api.js"></script>
+  <script defer src="/js/ui.js"></script>
+  <script defer src="/js/auth.js"></script>
+</head>
+<body class="login-page">
+  <main class="login-shell">
+    <section class="login-visual" aria-label="StockFlow overview">
+      <div class="login-brand">
+        <span class="brand-icon"><i data-lucide="boxes"></i></span>
+        <span>
+          <h1>StockFlow</h1>
+          <span>Inventory Management</span>
+        </span>
+      </div>
+
+      <div class="login-copy">
+        <h2>Control inventory with calm precision.</h2>
+        <p>Track products, suppliers, stock movement, alerts, and inventory value from one polished operations dashboard.</p>
+      </div>
+
+      <div class="login-metrics" aria-label="Inventory highlights">
+        <div>
+          <strong>24/7</strong>
+          <span>Stock visibility</span>
+        </div>
+        <div>
+          <strong>Live</strong>
+          <span>MongoDB data</span>
+        </div>
+        <div>
+          <strong>Secure</strong>
+          <span>JWT access</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="login-panel">
+      <div class="login-card">
+        <h2>Welcome back</h2>
+        <p>Sign in to manage your inventory workspace.</p>
+
+        <form id="login-form" novalidate>
+          <div id="login-error" class="form-error" role="alert"></div>
+
+          <div class="form-group">
+            <label for="email">Email</label>
+            <input id="email" name="email" type="email" autocomplete="email" placeholder="admin@stockflow.local" required>
+          </div>
+
+          <div class="form-group">
+            <label for="password">Password</label>
+            <div class="password-wrap">
+              <input id="password" name="password" type="password" autocomplete="current-password" placeholder="Enter password" required>
+              <button id="password-toggle" class="icon-button password-toggle" type="button" aria-label="Show password">
+                <i data-lucide="eye"></i>
+              </button>
+            </div>
+          </div>
+
+          <label class="checkbox-row" for="remember">
+            <input id="remember" name="remember" type="checkbox">
+            <span>Remember me</span>
+          </label>
+
+          <button class="btn btn-primary" type="submit" style="width: 100%; margin-top: 18px;">
+            <i data-lucide="log-in"></i>
+            Login
+          </button>
+        </form>
+
+        <div class="demo-credentials">
+          Seed login: <strong>admin@stockflow.local</strong> / <strong>Admin@12345</strong>
+        </div>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

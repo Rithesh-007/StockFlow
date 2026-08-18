@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>StockFlow | Edit Product</title>
+  <link rel="stylesheet" href="/css/style.css">
+  <script defer src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+  <script defer src="/js/api.js"></script>
+  <script defer src="/js/ui.js"></script>
+  <script defer src="/js/layout.js"></script>
+  <script defer src="/js/product-form.js"></script>
+</head>
+<body data-page="products" data-title="Edit Product" data-subtitle="Update product details without overwriting stock movements" data-mode="edit">
+  <div class="app-shell">
+    <aside id="sidebar"></aside>
+    <div class="shell-main">
+      <header id="topbar"></header>
+      <main class="content">
+        <section class="page-heading">
+          <div>
+            <h2>Edit Product</h2>
+            <p>Stock quantity is changed through Stock Management to preserve history.</p>
+          </div>
+          <a class="btn btn-ghost" href="/products.html"><i data-lucide="arrow-left"></i>Back to Products</a>
+        </section>
+        <section class="form-card">
+          <form id="product-form" novalidate></form>
+        </section>
+      </main>
+    </div>
+  </div>
+</body>
+</html>

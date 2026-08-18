@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>StockFlow | Dashboard</title>
+  <link rel="stylesheet" href="/css/style.css">
+  <script defer src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script defer src="/js/api.js"></script>
+  <script defer src="/js/ui.js"></script>
+  <script defer src="/js/layout.js"></script>
+  <script defer src="/js/dashboard.js"></script>
+</head>
+<body data-page="dashboard" data-title="Dashboard" data-subtitle="Inventory analytics and alerts">
+  <div class="app-shell">
+    <aside id="sidebar"></aside>
+    <div class="shell-main">
+      <header id="topbar"></header>
+      <main class="content">
+        <section class="hero-strip">
+          <div>
+            <h2>Good morning, Admin</h2>
+            <p>Here's what's happening with your inventory today.</p>
+          </div>
+          <a class="btn btn-primary" href="/add-product.html"><i data-lucide="plus"></i>Add Product</a>
+        </section>
+
+        <section class="section">
+          <div id="stats-grid" class="stat-grid"></div>
+        </section>
+
+        <section class="section chart-grid">
+          <div class="chart-card">
+            <div class="card-header">
+              <div>
+                <h2>Inventory Overview</h2>
+                <p>Stock levels by category</p>
+              </div>
+            </div>
+            <canvas id="inventory-chart" height="118"></canvas>
+          </div>
+          <div class="chart-card">
+            <div class="card-header">
+              <div>
+                <h2>Category Distribution</h2>
+                <p>Products by category</p>
+              </div>
+            </div>
+            <canvas id="category-chart" height="220"></canvas>
+          </div>
+        </section>
+
+        <section class="section dashboard-grid">
+          <div class="chart-card">
+            <div class="card-header">
+              <div>
+                <h2>Stock Movement</h2>
+                <p>Stock additions and removals over time</p>
+              </div>
+            </div>
+            <canvas id="movement-chart" height="128"></canvas>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h2>Recent Activity</h2>
+                <p>Latest inventory updates</p>
+              </div>
+            </div>
+            <div id="recent-activity" class="timeline" style="margin-top: 18px;"></div>
+          </div>
+        </section>
+
+        <section class="section table-card">
+          <div class="card-header">
+            <div>
+              <h2>Low Stock Products</h2>
+              <p>Items that need attention</p>
+            </div>
+            <a class="btn btn-ghost" href="/stock.html"><i data-lucide="arrow-left-right"></i>Manage Stock</a>
+          </div>
+          <div id="low-stock-list" class="low-stock-list" style="margin-top: 18px;"></div>
+        </section>
+      </main>
+    </div>
+  </div>
+</body>
+</html>

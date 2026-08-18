@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>StockFlow | Categories</title>
+  <link rel="stylesheet" href="/css/style.css">
+  <script defer src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+  <script defer src="/js/api.js"></script>
+  <script defer src="/js/ui.js"></script>
+  <script defer src="/js/layout.js"></script>
+  <script defer src="/js/categories.js"></script>
+</head>
+<body data-page="categories" data-title="Categories" data-subtitle="Organize products by inventory category">
+  <div class="app-shell">
+    <aside id="sidebar"></aside>
+    <div class="shell-main">
+      <header id="topbar"></header>
+      <main class="content">
+        <section class="toolbar">
+          <div class="search-box">
+            <i data-lucide="search"></i>
+            <input id="category-search" type="search" placeholder="Search categories..." autocomplete="off">
+          </div>
+          <button id="add-category" class="btn btn-primary" type="button"><i data-lucide="plus"></i>Add Category</button>
+        </section>
+        <section id="categories-grid" class="category-grid"></section>
+      </main>
+    </div>
+  </div>
+</body>
+</html>

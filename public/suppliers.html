@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>StockFlow | Suppliers</title>
+  <link rel="stylesheet" href="/css/style.css">
+  <script defer src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+  <script defer src="/js/api.js"></script>
+  <script defer src="/js/ui.js"></script>
+  <script defer src="/js/layout.js"></script>
+  <script defer src="/js/suppliers.js"></script>
+</head>
+<body data-page="suppliers" data-title="Suppliers" data-subtitle="Supplier contacts and product counts">
+  <div class="app-shell">
+    <aside id="sidebar"></aside>
+    <div class="shell-main">
+      <header id="topbar"></header>
+      <main class="content">
+        <section class="toolbar">
+          <div class="search-box">
+            <i data-lucide="search"></i>
+            <input id="supplier-search" type="search" placeholder="Search suppliers..." autocomplete="off">
+          </div>
+          <button id="add-supplier" class="btn btn-primary" type="button"><i data-lucide="plus"></i>Add Supplier</button>
+        </section>
+        <section id="suppliers-grid" class="supplier-grid"></section>
+      </main>
+    </div>
+  </div>
+</body>
+</html>

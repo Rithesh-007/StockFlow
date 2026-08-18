@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>StockFlow | Products</title>
+  <link rel="stylesheet" href="/css/style.css">
+  <script defer src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+  <script defer src="/js/api.js"></script>
+  <script defer src="/js/ui.js"></script>
+  <script defer src="/js/layout.js"></script>
+  <script defer src="/js/stock-modal.js"></script>
+  <script defer src="/js/products.js"></script>
+</head>
+<body data-page="products" data-title="Products" data-subtitle="Manage your inventory products">
+  <div class="app-shell">
+    <aside id="sidebar"></aside>
+    <div class="shell-main">
+      <header id="topbar"></header>
+      <main class="content">
+        <section class="page-heading">
+          <div>
+            <h2>Products</h2>
+            <p>Manage your inventory products</p>
+          </div>
+          <div class="action-group">
+            <a class="btn btn-primary" href="/add-product.html"><i data-lucide="plus"></i>Add Product</a>
+            <button id="export-products" class="btn btn-ghost" type="button"><i data-lucide="download"></i>Export</button>
+          </div>
+        </section>
+
+        <section class="filters">
+          <div class="search-box">
+            <i data-lucide="search"></i>
+            <input id="product-search" type="search" placeholder="Search products..." autocomplete="off">
+          </div>
+          <select id="category-filter" aria-label="Filter by category">
+            <option value="">All categories</option>
+          </select>
+          <select id="status-filter" aria-label="Filter by stock status">
+            <option value="">All stock status</option>
+            <option value="in-stock">In stock</option>
+            <option value="low-stock">Low stock</option>
+            <option value="out-of-stock">Out of stock</option>
+          </select>
+          <select id="supplier-filter" aria-label="Filter by supplier">
+            <option value="">All suppliers</option>
+          </select>
+          <div class="grid-2" style="gap: 8px;">
+            <input id="min-price" type="number" min="0" step="0.01" placeholder="Min price">
+            <input id="max-price" type="number" min="0" step="0.01" placeholder="Max price">
+          </div>
+          <select id="sort-filter" aria-label="Sort products">
+            <option value="newest">Newest</option>
+            <option value="oldest">Oldest</option>
+            <option value="name-az">Name A-Z</option>
+            <option value="name-za">Name Z-A</option>
+            <option value="price-low-high">Price low-high</option>
+            <option value="price-high-low">Price high-low</option>
+            <option value="stock-low-high">Stock low-high</option>
+            <option value="stock-high-low">Stock high-low</option>
+          </select>
+        </section>
+
+        <section class="table-card">
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Product</th>
+                  <th>Category</th>
+                  <th>SKU</th>
+                  <th>Price</th>
+                  <th>Stock</th>
+                  <th>Supplier</th>
+                  <th>Status</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="products-table"></tbody>
+            </table>
+          </div>
+          <div id="products-empty"></div>
+          <div id="products-pagination" class="pagination"></div>
+        </section>
+      </main>
+    </div>
+  </div>
+</body>
+</html>

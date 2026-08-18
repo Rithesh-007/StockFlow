@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>StockFlow | Stock Management</title>
+  <link rel="stylesheet" href="/css/style.css">
+  <script defer src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+  <script defer src="/js/api.js"></script>
+  <script defer src="/js/ui.js"></script>
+  <script defer src="/js/layout.js"></script>
+  <script defer src="/js/stock.js"></script>
+</head>
+<body data-page="stock" data-title="Stock Management" data-subtitle="Add or remove stock with auditable history">
+  <div class="app-shell">
+    <aside id="sidebar"></aside>
+    <div class="shell-main">
+      <header id="topbar"></header>
+      <main class="content">
+        <section class="stock-switch">
+          <div class="stock-panel">
+            <div class="card-header">
+              <div>
+                <h2>Stock Movement</h2>
+                <p>Choose a product, quantity, and reason.</p>
+              </div>
+              <div class="segmented" role="tablist">
+                <button id="stock-in-tab" class="active" type="button" data-action="stock-in">Add Stock</button>
+                <button id="stock-out-tab" type="button" data-action="stock-out">Remove Stock</button>
+              </div>
+            </div>
+            <form id="stock-form" style="margin-top: 18px;" novalidate>
+              <div class="form-grid">
+                <div class="form-group full">
+                  <label for="stock-product">Product</label>
+                  <select id="stock-product" name="product" required>
+                    <option value="">Select product</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label for="stock-quantity">Quantity</label>
+                  <input id="stock-quantity" name="quantity" type="number" min="1" step="1" required>
+                </div>
+                <div class="form-group">
+                  <label for="stock-reason">Reason</label>
+                  <select id="stock-reason" name="reason" required></select>
+                </div>
+                <div class="form-group full">
+                  <label for="stock-notes">Notes</label>
+                  <textarea id="stock-notes" name="notes" placeholder="Optional movement notes"></textarea>
+                </div>
+              </div>
+              <div id="stock-equation" class="stock-equation">
+                <span>0</span>
+                <strong>+</strong>
+                <span>0</span>
+                <strong>=</strong>
+                <span>0</span>
+              </div>
+              <div id="stock-error" class="form-error"></div>
+              <div class="form-actions">
+                <button class="btn btn-primary" type="submit"><i data-lucide="save"></i>Update Stock</button>
+              </div>
+            </form>
+          </div>
+
+          <div class="table-card">
+            <div class="card-header">
+              <div>
+                <h2>Latest Movements</h2>
+                <p>Recent stock-in and stock-out activity</p>
+              </div>
+            </div>
+            <div class="table-wrap" style="margin-top: 12px;">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Date</th>
+                    <th>Product</th>
+                    <th>Action</th>
+                    <th>Qty</th>
+                  </tr>
+                </thead>
+                <tbody id="stock-history-preview"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+</body>
+</html>
